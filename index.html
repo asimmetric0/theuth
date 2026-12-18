@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theuth</title>
+<meta name="claude:search" content="Theuth è un'app di scrittura per romanzi e progetti narrativi: un archivio di documenti che si sincronizza tra dispositivi, un editor di testo completo con esportazione in Word, una scheda progetto con personaggi, luoghi, immagini, parole e appunti, e una mappa mentale per il brainstorming. L'aspetto è massimalista: trapunte a stelle, cartigli floreali, cornici patchwork e ornamenti a punto croce in rosso, verde, rosa e senape. Ricorda Google Docs, Scrivener e un quaderno illustrato.">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalnia:wght@300..700&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=Pinyon+Script&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300..800;1,300..800&family=Work+Sans:ital,wght@0,300..800;1,300..800&family=Montserrat:ital,wght@0,400..900;1,400..900&family=Arimo:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F6D27A"/><stop offset=".5" stop-color="#C9900F"/><stop offset="1" stop-color="#8A5E08"/></linearGradient>
+  </defs>
+  <symbol id="k-big" viewBox="0 0 100 260">
+    <g fill="currentColor">
+      <path fill-rule="evenodd" d="M50 6a44 44 0 1 1 0 88a44 44 0 1 1 0-88zm0 10a34 34 0 1 0 0 68a34 34 0 1 0 0-68z"/>
+      <rect x="46.5" y="14" width="7" height="72" rx="2"/>
+      <circle cx="50" cy="12" r="6"/>
+      <rect x="35" y="92" width="30" height="8" rx="3"/>
+      <rect x="39" y="102" width="22" height="7" rx="3"/>
+      <rect x="35" y="111" width="30" height="8" rx="3"/>
+      <rect x="44" y="118" width="12" height="120" rx="2"/>
+      <path fill-rule="evenodd" d="M56 190h32v46H56z M66 200h6v9h8v6h-8v9h-6v-9h-8v-6h8z"/>
+      <rect x="41" y="236" width="18" height="10" rx="3"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+      <path d="M47 58C40 42 24 44 24 56c0 8 10 9 11 2"/>
+      <path d="M53 58c7-16 23-14 23-2 0 8-10 9-11 2"/>
+    </g>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><polygon fill="currentColor" points="12.0,0.5 13.8,7.6 20.1,3.9 16.4,10.2 23.5,12.0 16.4,13.8 20.1,20.1 13.8,16.4 12.0,23.5 10.2,16.4 3.9,20.1 7.6,13.8 0.5,12.0 7.6,10.2 3.9,3.9 10.2,7.6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7" cy="12" r="4.4"/><circle cx="7" cy="12" r="1.2" fill="currentColor"/><path d="M11.4 12H21.5M17.5 12v3.4M20.5 12v2.6"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+  <symbol id="i-al" viewBox="0 0 24 24"><path d="M4 6h16M4 10h10M4 14h16M4 18h10"/></symbol>
+  <symbol id="i-ac" viewBox="0 0 24 24"><path d="M4 6h16M7 10h10M4 14h16M7 18h10"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M4 6h16M10 10h10M4 14h16M10 18h10"/></symbol>
+  <symbol id="i-aj" viewBox="0 0 24 24"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/></symbol>
+  <symbol id="i-ul" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10"/><circle cx="5" cy="6" r="1.4" fill="currentColor"/><circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="5" cy="18" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-ol" viewBox="0 0 24 24"><path d="M10 6h10M10 12h10M10 18h10M4 4.5l1.6-1V9M3.6 14c.4-1.6 3-1.6 3 0 0 1.1-3 2.2-3 3.6h3.2"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M8 7c-2.5 1.2-3.5 3.3-3.5 6.2V17H9v-4.5H6.2M18 7c-2.5 1.2-3.5 3.3-3.5 6.2V17H19v-4.5h-2.8"/></symbol>
+  <symbol id="i-orn" viewBox="0 0 24 24"><path d="M2 12h5M17 12h5"/><polygon fill="currentColor" stroke="none" points="12.0,7.0 12.8,10.1 15.5,8.5 13.9,11.2 17.0,12.0 13.9,12.8 15.5,15.5 12.8,13.9 12.0,17.0 11.2,13.9 8.5,15.5 10.1,12.8 7.0,12.0 10.1,11.2 8.5,8.5 11.2,10.1"/></symbol>
+  <symbol id="i-clear" viewBox="0 0 24 24"><path d="M5 5h12M11 5 8 19M14 14l6 6M20 14l-6 6"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="m8.5 14.5 8-8 3 3-8 8-4.2 1.2z M7 17l-3 3h5"/></symbol>
+  <symbol id="i-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/></symbol>
+  <symbol id="i-type" viewBox="0 0 24 24"><path d="M3 7V5h11v2M8.5 5v14M6.5 19h4M14 12h7M17.5 12v7M16 19h3"/></symbol>
+  <symbol id="i-focus" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M5 20h14"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M14.5 4.5v15"/></symbol>
+  <symbol id="i-side" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M9.5 4.5v15"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="6" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="18" cy="12" r="1.6" fill="currentColor"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><circle cx="9" cy="10" r="1.7"/><path d="m3.5 17 5-5 4 4 3-3 5 5"/></symbol>
+  <symbol id="i-zin" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5M8 10.5h5M10.5 8v5"/></symbol>
+  <symbol id="i-zout" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m20 20-5-5M8 10.5h5"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4.5" cy="6" r="2"/><circle cx="19.5" cy="6" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="18.5" r="2"/><path d="M9.7 10.3 6.2 7.2M14.3 10.3l3.5-3.1M9.8 14.1 6.4 17.6M14.2 14l3.3 3.2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h10.5a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10.5M9 8h6"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="4" y="3.5" width="16" height="17" rx="1.5"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5c1-2.3 2.6-3.4 4.5-3.4s3.5 1.1 4.5 3.4"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.2"/></symbol>
+  <symbol id="i-word" viewBox="0 0 24 24"><path d="m3.5 18 4.2-12 4.2 12M5.2 13.5h5M14.5 11.5c1-1.6 5.2-1.8 5.2 1V18m0-3.2c-1.1-1-5.2-1-5.2 1.5 0 2.2 3.8 2.2 5.2 0"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5z"/><path d="M14 20v-5h5"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5.5" width="14" height="10" rx="1"/><path d="M2.5 18.5h19"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="1.5"/><path d="M15.5 8.5V5.5a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h3"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+</svg>
+
+<div id="app">
+  <header id="top">
+    <div class="strip" aria-hidden="true"></div>
+    <div class="bar-top">
+      <a class="brand" href="#archivio" aria-label="Theuth, vai all'archivio"><svg aria-hidden="true"><use href="#k-big"/></svg><b>Theuth</b></a>
+      <button id="b-proj" class="projbtn" aria-haspopup="menu" title="Cambia progetto"><span class="sw" aria-hidden="true"></span><span class="pt">Scegli un progetto</span><svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      <nav id="tabs" aria-label="Sezioni">
+        <a href="#archivio" data-v="archivio"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Archivio</a>
+        <a href="#manoscritto" data-v="manoscritto"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>Manoscritto</a>
+        <a href="#scheda" data-v="scheda"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg>Scheda</a>
+        <a href="#mappa" data-v="mappa"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg>Mappa</a>
+      </nav>
+      <button id="b-look" class="look" role="switch" aria-checked="false" aria-label="Aspetto minimal" title="Cambia aspetto: extra o minimal"><span class="lx"><svg class="ic fill" aria-hidden="true"><use href="#i-star"/></svg><span>Extra</span></span><span class="lm"><svg class="ic" aria-hidden="true"><use href="#i-dot"/></svg><span>Minimal</span></span></button>
+      <button id="b-sync" class="sync" data-st="wait" title="Dispositivi e sincronizzazione"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg><span>Apro l'archivio…</span></button>
+      <claude-share></claude-share>
+    </div>
+  </header>
+
+  <main id="views">
+    <!-- ARCHIVIO -->
+    <section id="v-archivio" class="view" hidden aria-label="Archivio">
+      <div class="band f-green">
+        <div class="wrap">
+          <div id="a-lock"></div>
+          <div class="a-tools">
+            <label class="search"><svg class="ic" aria-hidden="true"><use href="#i-find"/></svg><input id="a-q" type="search" placeholder="Cerca tra progetti e documenti" aria-label="Cerca"></label>
+            <button id="a-new" class="btn pri"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nuovo progetto</button>
+            <button id="a-imp" class="btn"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg>Importa file</button>
+          </div>
+        </div>
+      </div>
+      <div class="stripband" aria-hidden="true"></div>
+      <div class="band f-red">
+        <div class="wrap">
+          <div id="a-results"></div>
+          <div id="a-projects"></div>
+        </div>
+      </div>
+      <div class="band f-cream" id="a-recent-band">
+        <div class="wrap">
+          <div class="sech"><h2><span class="ini" style="background-image:var(--blk-mustard);color:var(--ini-mustard)">U</span>ltime pagine</h2><p>i documenti toccati di recente, da qualsiasi dispositivo</p></div>
+          <ul class="rlist" id="a-recent"></ul>
+        </div>
+      </div>
+      <div class="band f-maroon" id="a-devices">
+        <div class="wrap">
+          <div id="d-lock"></div>
+          <p class="devnote" id="d-note"></p>
+          <div class="devgrid" id="d-grid"></div>
+          <div class="stats" id="d-stats"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MANOSCRITTO -->
+    <section id="v-manoscritto" class="view" hidden aria-label="Manoscritto">
+      <aside id="indice" aria-label="Indice del progetto"><div id="ix"></div></aside>
+      <div id="desk" data-desk="rosso">
+        <div class="tb" id="tb" role="toolbar" aria-label="Strumenti di scrittura">
+          <button class="ib only-md" id="t-ix" aria-label="Indice" title="Indice"><svg class="ic"><use href="#i-side"/></svg></button>
+          <button class="ib" data-cmd="undo" aria-label="Annulla" title="Annulla (Ctrl+Z)"><svg class="ic"><use href="#i-undo"/></svg></button>
+          <button class="ib" data-cmd="redo" aria-label="Ripeti" title="Ripeti (Ctrl+Y)"><svg class="ic"><use href="#i-redo"/></svg></button>
+          <span class="sep" aria-hidden="true"></span>
+          <select id="t-block" aria-label="Stile del paragrafo" title="Stile del paragrafo">
+            <option value="p">Paragrafo</option><option value="h2">Titolo</option><option value="h3">Sottotitolo</option><option value="blockquote">Citazione</option>
+          </select>
+          <select id="t-font" aria-label="Carattere" title="Carattere del testo selezionato"></select>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="ib tx b" data-cmd="bold" aria-label="Grassetto" title="Grassetto (Ctrl+B)">B</button>
+          <button class="ib tx i" data-cmd="italic" aria-label="Corsivo" title="Corsivo (Ctrl+I)">I</button>
+          <button class="ib tx u" data-cmd="underline" aria-label="Sottolineato" title="Sottolineato (Ctrl+U)">U</button>
+          <button class="ib tx s" data-cmd="strikeThrough" aria-label="Barrato" title="Barrato">S</button>
+          <button class="ib" id="t-hl" aria-label="Evidenzia" title="Evidenzia"><svg class="ic"><use href="#i-mark"/></svg></button>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="ib" data-cmd="justifyLeft" aria-label="Allinea a sinistra" title="Allinea a sinistra"><svg class="ic"><use href="#i-al"/></svg></button>
+          <button class="ib" data-cmd="justifyCenter" aria-label="Centra" title="Centra"><svg class="ic"><use href="#i-ac"/></svg></button>
+          <button class="ib" data-cmd="justifyRight" aria-label="Allinea a destra" title="Allinea a destra"><svg class="ic"><use href="#i-ar"/></svg></button>
+          <button class="ib" data-cmd="justifyFull" aria-label="Giustifica" title="Giustifica"><svg class="ic"><use href="#i-aj"/></svg></button>
+          <button class="ib" data-cmd="insertUnorderedList" aria-label="Elenco puntato" title="Elenco puntato"><svg class="ic"><use href="#i-ul"/></svg></button>
+          <button class="ib" data-cmd="insertOrderedList" aria-label="Elenco numerato" title="Elenco numerato"><svg class="ic"><use href="#i-ol"/></svg></button>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="ib" data-cmd="divider" aria-label="Separatore ornamentale" title="Separatore di scena"><svg class="ic"><use href="#i-orn"/></svg></button>
+          <button class="ib" data-cmd="removeFormat" aria-label="Cancella formattazione" title="Cancella formattazione"><svg class="ic"><use href="#i-clear"/></svg></button>
+          <span class="grow"></span>
+          <button class="ib" id="t-find" aria-label="Trova e sostituisci" title="Trova e sostituisci (Ctrl+F)"><svg class="ic"><use href="#i-find"/></svg></button>
+          <button class="ib" id="t-type" aria-label="Aspetto della pagina" title="Carattere, dimensione, pagina"><svg class="ic"><use href="#i-type"/></svg></button>
+          <button class="ib" id="t-focus" aria-label="Modalità concentrazione" title="Concentrazione (Esc per uscire)"><svg class="ic"><use href="#i-focus"/></svg></button>
+          <button class="ib" id="t-exp" aria-label="Esporta" title="Esporta e copia"><svg class="ic"><use href="#i-down"/></svg></button>
+          <button class="ib" id="t-insp" aria-label="Pannello dettagli" title="Dettagli, scheda rapida e versioni"><svg class="ic"><use href="#i-panel"/></svg></button>
+        </div>
+        <div class="findbar" id="findbar" hidden>
+          <input id="fq" type="search" placeholder="Trova" aria-label="Trova">
+          <span id="fcount" aria-live="polite"></span>
+          <button class="ib" id="fprev" aria-label="Precedente"><svg class="ic"><use href="#i-up"/></svg></button>
+          <button class="ib" id="fnext" aria-label="Successivo"><svg class="ic"><use href="#i-down"/></svg></button>
+          <input id="fr" type="text" placeholder="Sostituisci con" aria-label="Sostituisci con">
+          <button class="btn" id="frep">Sostituisci</button>
+          <button class="btn" id="fall">Tutti</button>
+          <button class="ib" id="fclose" aria-label="Chiudi ricerca"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div class="dscroll" id="dscroll">
+          <article id="page" class="page">
+            <header class="phead">
+              <div class="ph-band" id="ph-band" aria-hidden="true"></div>
+              <p class="ph-kick" id="ph-kick"></p>
+              <textarea id="dtitle" class="dtitle" rows="1" placeholder="Titolo" aria-label="Titolo del documento"></textarea>
+              <div class="ph-rule" aria-hidden="true"></div>
+            </header>
+            <div id="ed" class="ed" contenteditable="true" spellcheck="true" lang="it" role="textbox" aria-multiline="true" aria-label="Testo del documento"></div>
+            <div class="pfoot" aria-hidden="true"></div>
+          </article>
+          <div id="d-empty" class="d-empty" hidden></div>
+        </div>
+        <div class="status" id="status">
+          <span id="st-w"></span><span id="st-c"></span><span id="st-r"></span>
+          <span class="goal" id="st-goal"><span class="bar"><i id="st-g"></i></span><span id="st-gt"></span></span>
+          <span id="st-s"></span><span class="grow"></span><span id="st-save"></span>
+        </div>
+      </div>
+      <aside id="insp" aria-label="Dettagli del documento">
+        <div class="in-tabs" role="tablist">
+          <button data-t="det" role="tab">Dettagli</button>
+          <button data-t="ref" role="tab">Scheda</button>
+          <button data-t="ver" role="tab">Versioni</button>
+          <span class="grow"></span>
+          <button class="ib" id="in-close" aria-label="Chiudi pannello"><svg class="ic"><use href="#i-x"/></svg></button>
+        </div>
+        <div id="in-body"></div>
+      </aside>
+    </section>
+
+    <!-- SCHEDA -->
+    <section id="v-scheda" class="view" hidden aria-label="Scheda progetto"><div id="scheda"></div></section>
+
+    <!-- MAPPA -->
+    <section id="v-mappa" class="view" hidden aria-label="Mappa delle idee">
+      <div class="mhead">
+        <div class="mlock" id="m-lock"></div>
+        <div class="mtools">
+          <select id="m-sel" aria-label="Scegli la mappa"></select>
+          <button class="btn" id="m-new"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Nuova mappa</button>
+          <button class="ib" id="m-ren" aria-label="Rinomina mappa" title="Rinomina mappa"><svg class="ic"><use href="#i-edit"/></svg></button>
+          <button class="ib" id="m-del" aria-label="Elimina mappa" title="Elimina mappa"><svg class="ic"><use href="#i-trash"/></svg></button>
+        </div>
+      </div>
+      <div id="mwrap" class="mwrap" tabindex="0" aria-label="Mappa delle idee: doppio clic per aggiungere un'idea">
+        <div class="mdeco" style="right:-40px;top:-40px" aria-hidden="true"></div>
+        <div class="mdeco" style="left:-50px;bottom:-50px" aria-hidden="true"></div>
+        <div id="mworld"><svg id="medges" aria-hidden="true"><g id="medg" transform="translate(20000 20000)"></g></svg><div id="mnodes"></div></div>
+        <div class="mbar" role="toolbar" aria-label="Strumenti della mappa" id="mbar">
+          <button class="ib" id="mb-add" aria-label="Nuova idea" title="Nuova idea"><svg class="ic"><use href="#i-plus"/></svg></button>
+          <button class="ib" id="mb-from" aria-label="Aggiungi dalla scheda" title="Aggiungi personaggi, luoghi o capitoli"><svg class="ic"><use href="#i-link"/></svg></button>
+          <span class="sep" aria-hidden="true"></span>
+          <span id="mb-colors"></span>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="shp" data-shape="stella">Stella</button><button class="shp" data-shape="blocco">Blocco</button><button class="shp" data-shape="nota">Nota</button><button class="shp" data-shape="ovale">Ovale</button>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="ib" id="mb-del" aria-label="Elimina selezione" title="Elimina (Canc)"><svg class="ic"><use href="#i-trash"/></svg></button>
+          <button class="ib" id="mb-undo" aria-label="Annulla" title="Annulla"><svg class="ic"><use href="#i-undo"/></svg></button>
+          <button class="ib" id="mb-redo" aria-label="Ripeti" title="Ripeti"><svg class="ic"><use href="#i-redo"/></svg></button>
+          <span class="sep" aria-hidden="true"></span>
+          <button class="ib" id="mb-zout" aria-label="Riduci" title="Riduci"><svg class="ic"><use href="#i-zout"/></svg></button>
+          <span id="m-zoom">100%</span>
+          <button class="ib" id="mb-zin" aria-label="Ingrandisci" title="Ingrandisci"><svg class="ic"><use href="#i-zin"/></svg></button>
+          <button class="ib" id="mb-fit" aria-label="Adatta alla finestra" title="Adatta alla finestra"><svg class="ic"><use href="#i-fit"/></svg></button>
+        </div>
+        <p class="mhelp">Doppio clic sul foglio: nuova idea · trascina il pomello rosso per collegare o far nascere un ramo · Tab: ramo · Invio: idea sorella · Canc: elimina · Ctrl + rotellina: zoom</p>
+        <div id="m-empty" class="m-empty" hidden></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="splash">
+  <div class="sp-in">
+    <svg aria-hidden="true"><use href="#k-big"/></svg>
+    <b>Theuth</b>
+    <p id="sp-msg">Apro l'archivio…</p>
+    <button class="btn" id="sp-local" hidden>Lavora su questo dispositivo</button>
+  </div>
+</div>
+<dialog id="dlg" aria-labelledby="dl-title"></dialog>
+<div id="menu" class="menu" role="menu" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="f-img" accept="image/*" hidden>
+<input type="file" id="f-imp" accept=".docx,.txt,.md,.markdown,.html,.htm" multiple hidden>
+
+<script src="purify.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
